@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800&display=swap');
+
+@theme {
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-cyber-bg: #050816;
+  --color-neon-green: #00ff9d;
+  --color-cyan-blue: #00e5ff;
+  --color-purple-accent: #8b5cf6;
+  --color-red-alert: #ff3b3b;
+  --color-glass-white: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+
+  --animate-scan: scan 4s linear infinite;
+  --animate-pulse-cyan: pulse-cyan 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-matrix: matrix 20s linear infinite;
+  --animate-border-beam: border-beam 4s ease infinite;
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+  }
+
+  @keyframes pulse-cyan {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .5; transform: scale(1.05); }
+  }
+
+  @keyframes matrix {
+    0% { background-position: 0% 0%; }
+    100% { background-position: 0% 100%; }
+  }
+
+  @keyframes border-beam {
+    0%, 100% { clip-path: inset(0 0 95% 0); }
+    25% { clip-path: inset(0 95% 0 0); }
+    50% { clip-path: inset(95% 0 0 0); }
+    75% { clip-path: inset(0 0 0 95%); }
+  }
+}
+
+:root {
+  background-color: var(--color-cyber-bg);
+  color: white;
+  overflow-x: hidden;
+  --primary-glow: rgba(0, 255, 157, 0.3);
+  --secondary-glow: rgba(0, 229, 255, 0.3);
+}
+
+body {
+  cursor: default;
+}
+
+.custom-cursor {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-neon-green);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cyber-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-neon-green);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyan-blue);
+}
+
+.glass-card {
+  background: rgba(13, 17, 34, 0.4);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+}
+
+.premium-stat-card {
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+}
+
+.neon-border {
+  border: 1px solid var(--color-neon-green);
+  box-shadow: 0 0 15px var(--color-neon-green), inset 0 0 5px var(--color-neon-green);
+}
+
+.neon-text {
+  text-shadow: 0 0 10px var(--color-neon-green);
+}
+
+.neon-text-blue {
+  text-shadow: 0 0 10px var(--color-cyan-blue);
+}
+
+.matrix-bg {
+  background-image: linear-gradient(rgba(0, 255, 157, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 157, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+.scanline {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-neon-green), transparent);
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  animation: scan 6s linear infinite;
+  opacity: 0.3;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #00ff9d 0%, #00e5ff 50%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.image-glow {
+  filter: drop-shadow(0 0 20px rgba(0, 255, 157, 0.3));
+}
+
+.hologram-border {
+  position: relative;
+}
+
+.hologram-border::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(45deg, #00ff9d, #00e5ff, #8b5cf6, #00ff9d);
+  background-size: 400% 400%;
+  z-index: -1;
+  animation: hologram 10s ease infinite;
+  border-radius: inherit;
+  opacity: 0.3;
+}
+
+@keyframes hologram {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.reveal-text {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.spotlight {
+  background: radial-gradient(circle at center, rgba(0, 229, 255, 0.15) 0%, transparent 70%);
+}

@@ -1,0 +1,8 @@
+{
+  "name": "CyberCommand | Farhan Kazi Portfolio",
+  "description": "A futuristic cybersecurity portfolio for Mohammad Farhan Kazi, featuring a cinematic hacker-inspired UI, SOC dashboard, and interactive security operations center aesthetics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
